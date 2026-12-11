@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IES Jacaranda — Plataforma de Problemas SQL (DDL y DML)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jacaranda-purple: #5b2c83;
+            --jacaranda-violet: #7c3aed;
+            --jacaranda-light: #f3e8ff;
+            --andalucia-green: #007a3d;
+            --andalucia-green-light: #e6f4ed;
+            --bg-page: #f8f9fc;
+            --card-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --danger-red: #dc2626;
+            --danger-light: #fef2f2;
+            --warning-amber: #d97706;
+            --warning-light: #fffbeb;
+            --terminal-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* TOP INSTITUTIONAL BAR (ESTILO IESJACARANDA.COM) */
+        .top-institutional-bar {
+            background-color: var(--jacaranda-purple);
+            color: #ffffff;
+            font-size: 0.82rem;
+            padding: 8px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-institutional-bar span {
+            opacity: 0.92;
+        }
+
+        header {
+            background-color: var(--card-white);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+            padding: 20px 24px;
+            margin-bottom: 30px;
+        }
+
+        .header-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-emblem {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--jacaranda-purple), var(--jacaranda-violet));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.6rem;
+            box-shadow: 0 4px 10px rgba(91, 44, 131, 0.25);
+        }
+
+        .brand-text h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--jacaranda-purple);
+            letter-spacing: -0.02em;
+        }
+
+        .brand-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .nav-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tag {
+            background-color: var(--jacaranda-light);
+            color: var(--jacaranda-purple);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTAINER */
+        .main-wrapper {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px 50px 20px;
+        }
+
+        /* HERO / INTRO BANNER */
+        .hero-banner {
+            background: linear-gradient(120deg, #ffffff 0%, var(--jacaranda-light) 100%);
+            border: 1px solid #e9d5ff;
+            border-left: 5px solid var(--jacaranda-purple);
+            border-radius: 16px;
+            padding: 26px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(91, 44, 131, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .hero-banner h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--jacaranda-purple);
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+        }
+
+        .hero-banner p {
+            color: #475569;
+            font-size: 0.95rem;
+            max-width: 780px;
+        }
+
+        .reset-progress-btn {
+            background-color: #ffffff;
+            color: var(--danger-red);
+            border: 1px solid #fecaca;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .reset-progress-btn:hover {
+            background-color: var(--danger-light);
+            border-color: var(--danger-red);
+        }
+
+        /* LEVELS GRID */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .level-card {
+            background-color: var(--card-white);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .level-card:hover:not(.locked-card) {
+            transform: translateY(-4px);
+            border-color: var(--jacaranda-violet);
+            box-shadow: 0 12px 24px rgba(91, 44, 131, 0.12);
+        }
+
+        .level-card.completed {
+            border-top: 4px solid var(--andalucia-green);
+        }
+
+        .level-card.in-progress {
+            border-top: 4px solid var(--warning-amber);
+        }
+
+        .level-card.final-card {
+            background: linear-gradient(145deg, #ffffff, #f5f3ff);
+            border: 2px solid var(--jacaranda-purple);
+        }
+
+        .level-card.locked-card {
+            background-color: #f1f5f9;
+            opacity: 0.78;
+        }
+
+        .badge-status {
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .completed-badge {
+            background-color: var(--andalucia-green-light);
+            color: var(--andalucia-green);
+        }
+
+        .progress-badge {
+            background-color: var(--warning-light);
+            color: var(--warning-amber);
+        }
+
+        .pending-badge {
+            background-color: var(--jacaranda-light);
+            color: var(--jacaranda-purple);
+        }
+
+        .locked-badge {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .level-card h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        .level-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .play-level-btn {
+            background-color: var(--jacaranda-purple);
+            color: #ffffff;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92rem;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .play-level-btn:hover:not(:disabled) {
+            background-color: var(--jacaranda-violet);
+        }
+
+        .play-level-btn:disabled {
+            background-color: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .final-btn {
+            background-color: var(--andalucia-green);
+        }
+
+        .final-btn:hover:not(:disabled) {
+            background-color: #006130;
+        }
+
+        /* GAME SCREEN LAYOUT */
+        #game-screen {
+            display: none;
+            grid-template-columns: 1fr 330px;
+            gap: 24px;
+        }
+
+        @media (max-width: 900px) {
+            #game-screen {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-white);
+            border-radius: 16px;
+            padding: 26px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .back-menu-btn {
+            background-color: #ffffff;
+            color: var(--jacaranda-purple);
+            border: 1px solid var(--jacaranda-purple);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .back-menu-btn:hover {
+            background-color: var(--jacaranda-light);
+        }
+
+        .status-pills {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .pill {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+
+        .pill-points {
+            background-color: var(--andalucia-green-light);
+            color: var(--andalucia-green);
+        }
+
+        .level-story {
+            background-color: var(--jacaranda-light);
+            border-left: 4px solid var(--jacaranda-purple);
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            color: #3b0764;
+        }
+
+        .q-topic {
+            color: var(--jacaranda-violet);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+        }
+
+        /* WORD PROBLEM BOX */
+        .problem-statement {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--andalucia-green);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.02rem;
+            color: var(--text-dark);
+        }
+
+        .problem-statement strong {
+            color: var(--jacaranda-purple);
+        }
+
+        .problem-statement code {
+            background-color: #ede9fe;
+            color: var(--jacaranda-purple);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        /* SQL EDITOR TERMINAL */
+        .terminal-box {
+            background-color: var(--terminal-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .terminal-header {
+            font-family: 'Consolas', monospace;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 6px;
+        }
+
+        textarea#sql-input {
+            width: 100%;
+            min-height: 135px;
+            background: transparent;
+            border: none;
+            color: #4ade80;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+            line-height: 1.5;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .run-btn {
+            background-color: var(--jacaranda-purple);
+            color: #ffffff;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            flex: 2;
+            transition: background-color 0.2s;
+        }
+
+        .run-btn:hover:not(:disabled) {
+            background-color: var(--jacaranda-violet);
+        }
+
+        .hint-btn {
+            background-color: #ffffff;
+            color: var(--warning-amber);
+            border: 1px solid #fcd34d;
+            padding: 13px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .hint-btn:hover {
+            background-color: var(--warning-light);
+        }
+
+        .hint-box {
+            display: none;
+            margin-top: 14px;
+            background-color: var(--warning-light);
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+
+        .feedback-box {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 10px;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .feedback-box.success {
+            background-color: var(--andalucia-green-light);
+            border: 1px solid #86efac;
+            color: #065f46;
+        }
+
+        .feedback-box.error {
+            background-color: var(--danger-light);
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .next-btn {
+            margin-top: 16px;
+            background-color: var(--andalucia-green);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            display: none;
+        }
+
+        .next-btn:hover {
+            background-color: #006130;
+        }
+
+        /* SUSPECTS PANEL */
+        .suspects-panel h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.1rem;
+            color: var(--jacaranda-purple);
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--jacaranda-light);
+            padding-bottom: 8px;
+        }
+
+        .suspect-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background-color: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--warning-amber);
+        }
+
+        .suspect-item.innocent {
+            opacity: 0.55;
+            border-left-color: var(--andalucia-green);
+            text-decoration: line-through;
+            background-color: #f1f5f9;
+        }
+
+        .suspect-item.guilty {
+            border-left-color: var(--danger-red);
+            background-color: var(--danger-light);
+            border-color: #fca5a5;
+        }
+
+        .suspect-role {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .clue-log {
+            margin-top: 20px;
+        }
+
+        .clue-log h3 {
+            font-size: 0.95rem;
+            color: var(--jacaranda-purple);
+            margin-bottom: 10px;
+        }
+
+        .clue-list {
+            list-style: none;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .clue-list li {
+            background-color: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--jacaranda-violet);
+            font-size: 0.83rem;
+            color: #334155;
+        }
+
+        /* FINAL ACCUSATION SCREEN */
+        #final-screen {
+            display: none;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .accuse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .accuse-btn {
+            background-color: #ffffff;
+            border: 2px solid var(--border-light);
+            color: var(--text-dark);
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .accuse-btn:hover {
+            border-color: var(--jacaranda-purple);
+            background-color: var(--jacaranda-light);
+            transform: translateY(-2px);
+        }
+
+        .accuse-btn.innocent-hint {
+            opacity: 0.55;
+            background-color: #f8fafc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border-light);
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-institutional-bar">
+    <span>🌸 I.E.S. Jacaranda · Educación Pública de Calidad · Departamento de Informática</span>
+    <span>Curso de Bases de Datos · SQL (DDL & DML)</span>
+</div>
+
+<header>
+    <div class="header-container">
+        <div class="brand-logo">
+            <div class="logo-emblem">🌸</div>
+            <div class="brand-text">
+                <h1>IES Jacaranda — Laboratorio SQL</h1>
+                <p>Cada persona tiene su camino, aquí empieza tu dominio de las Bases de Datos</p>
+            </div>
+        </div>
+        <div class="nav-tags">
+            <span class="nav-tag">ESO · Bachillerato · FP</span>
+            <span class="nav-tag">Oracle SQL</span>
+            <span class="nav-tag">DDL & DML</span>
+        </div>
+    </div>
+</header>
+
+<div class="main-wrapper">
+    <!-- MENÚ PRINCIPAL -->
+    <div id="main-menu">
+        <div class="hero-banner">
+            <div>
+                <h2>🔍 Caso Abierto en el IES Jacaranda</h2>
+                <p>
+                    Alguien del claustro (<em>Marta, Sevillano, Rocío, María José, Tomás, Olga o la Directora</em>) ha borrado los registros del servidor educativo. Resuelve los <strong>5 módulos de problemas</strong> (tu avance se guarda automáticamente pregunta a pregunta) para desbloquear el Juicio Final.
+                </p>
+            </div>
+            <button class="reset-progress-btn" onclick="resetAllProgress()">🗑️ Reiniciar Progreso</button>
+        </div>
+
+        <div class="levels-grid" id="levels-grid"></div>
+    </div>
+
+    <!-- PANTALLA DE JUEGO -->
+    <div id="game-screen">
+        <div class="card">
+            <div class="top-nav">
+                <button class="back-menu-btn" onclick="saveAndReturnToMenu()">⬅ Guardar y Volver al Menú</button>
+                <div class="status-pills">
+                    <span class="pill" id="level-indicator">Nivel 1</span>
+                    <span class="pill" id="question-indicator">Problema 1/7</span>
+                    <span class="pill pill-points">⭐ <span id="score-val">0</span> pts</span>
+                </div>
+            </div>
+
+            <div class="level-story" id="level-story"></div>
+
+            <div id="question-area">
+                <div class="q-topic" id="q-topic">DDL - CREATE TABLE</div>
+                
+                <div class="problem-statement" id="q-problem"></div>
+
+                <div class="terminal-box">
+                    <div class="terminal-header">
+                        <span>SQL*Plus Terminal >_ IES_JACARANDA</span>
+                        <span>Ctrl + Enter para ejecutar</span>
+                    </div>
+                    <textarea id="sql-input" placeholder="Escribe aquí tu sentencia SQL..." spellcheck="false"></textarea>
+                </div>
+
+                <div class="action-row">
+                    <button class="run-btn" id="run-btn" onclick="verifySQL()">▶ Comprobar Solución</button>
+                    <button class="hint-btn" onclick="toggleHint()">💡 Ver Solución / Pista</button>
+                </div>
+
+                <div class="hint-box" id="hint-box"></div>
+                <div class="feedback-box" id="feedback-box"></div>
+                <button class="next-btn" id="next-btn" onclick="nextQuestion()">Siguiente Problema ➔</button>
+            </div>
+        </div>
+
+        <!-- PANEL LATERAL DE SOSPECHOSOS -->
+        <div class="card suspects-panel">
+            <h2>👥 Claustro Sospechoso</h2>
+            <div id="suspects-list"></div>
+
+            <div class="clue-log">
+                <h3>📋 Cuaderno de Pistas</h3>
+                <ul class="clue-list" id="clue-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA FINAL (DESBLOQUEADA AL COMPLETAR LOS 5 NIVELES) -->
+    <div id="final-screen" class="card">
+        <div class="top-nav">
+            <button class="back-menu-btn" onclick="returnToMenu()">⬅ Volver al Menú Principal</button>
+            <span class="pill pill-points">⭐ Puntuación acumulada: <span id="final-score-val">0</span> pts</span>
+        </div>
+
+        <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; color: var(--jacaranda-purple); margin-bottom: 10px;">
+            ⚖️ Resolución Final del Caso — IES Jacaranda
+        </h2>
+        <p style="margin-bottom: 18px; color: #475569;">
+            Has completado con éxito los 5 módulos de DDL y DML. Revisa todas las pistas obtenidas durante tu investigación y señala quién cometió el borrado en los servidores del instituto:
+        </p>
+
+        <div style="background-color: var(--jacaranda-light); padding: 16px 20px; border-radius: 12px; border-left: 4px solid var(--jacaranda-purple); margin-bottom: 22px;">
+            <strong style="color: var(--jacaranda-purple);">📁 Resumen de Pistas Recopiladas:</strong>
+            <ul id="final-clues-summary" style="margin-top: 10px; margin-left: 20px; font-size: 0.92rem; color: #3b0764;"></ul>
+        </div>
+
+        <h3 style="font-size: 1.05rem; color: var(--text-dark);">¿Quién es la persona culpable? Haz clic sobre ella para cerrar el expediente:</h3>
+        <div class="accuse-grid" id="accuse-grid"></div>
+
+        <div id="final-verdict-box" class="feedback-box" style="margin-top: 20px;"></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 IES Jacaranda · Departamento de Informática y Comunicaciones · Práctica Interactiva de SQL
+</footer>
+
+<script>
+    const suspectsData = [
+        { id: "marta", name: "Marta", role: "Profesora de Informática" },
+        { id: "sevillano", name: "Sevillano", role: "Profesor de Bases de Datos" },
+        { id: "rocio", name: "Rocío", role: "Jefa de Estudios" },
+        { id: "mariajose", name: "María José", role: "Secretaria" },
+        { id: "tomas", name: "Tomás", role: "Conserje / Mantenimiento" },
+        { id: "olga", name: "Olga", role: "Coordinadora TIC" },
+        { id: "directora", name: "Directora", role: "Directora del IES Jacarandá" }
+    ];
+
+    const levels = [
+        {
+            id: 0,
+            title: "Módulo 1: Creación de Tablas y Claves (CREATE + CONSTRAINT)",
+            desc: "Deduce los tipos de datos a partir del enunciado y define siempre las claves PK y FK mediante CONSTRAINT.",
+            story: "Módulo 1: Vamos a reconstruir las tablas del servidor del IES Jacaranda. Recuerda definir siempre las claves primarias y foráneas al final con CONSTRAINT.",
+            clueUnlocked: "📌 Pista Módulo 1: Tomás estaba reparando una cerradura en el patio del instituto durante el incidente. ¡Tomás es inocente!",
+            clearSuspect: ["tomas"],
+            questions: [
+                {
+                    topic: "DDL - CREATE TABLE + CONSTRAINT PK (Problema 1)",
+                    problem: `<strong>Problema 1:</strong> En el aula de informática queremos hacer una primera prueba. Crea una tabla llamada <code>EJEMPLO</code> que tenga un campo llamado <code>ID</code> para guardar un texto de 2 caracteres, y define al final una restricción llamada <code>PK_EJEMPLO</code> que sea clave primaria sobre <code>ID</code>.`,
+                    hint: "CREATE TABLE EJEMPLO\n(\n  ID VARCHAR2(2),\n  CONSTRAINT PK_EJEMPLO PRIMARY KEY (ID)\n);",
+                    solutions: [
+                        "CREATE TABLE EJEMPLO (ID VARCHAR2(2), CONSTRAINT PK_EJEMPLO PRIMARY KEY (ID))"
+                    ],
+                    explanation: "¡Perfecto! Has creado la tabla respetando la estructura con CONSTRAINT PK_EJEMPLO PRIMARY KEY (ID)."
+                },
+                {
+                    topic: "DDL - CREATE TABLE + CONSTRAINT PK (Problema 2)",
+                    problem: `<strong>Problema 2:</strong> Necesitamos guardar los datos de los sospechosos en una tabla llamada <code>SOSPECHOSOS</code>. Tendrá un campo <code>ID</code> de texto de 2 caracteres y un campo <code>NOMBRE</code> para textos de hasta 20 caracteres. Añade al final la restricción <code>PK_SOSPECHOSOS</code> como clave primaria de <code>ID</code>.`,
+                    hint: "CREATE TABLE SOSPECHOSOS\n(\n  ID VARCHAR2(2),\n  NOMBRE VARCHAR2(20),\n  CONSTRAINT PK_SOSPECHOSOS PRIMARY KEY (ID)\n);",
+                    solutions: [
+                        "CREATE TABLE SOSPECHOSOS (ID VARCHAR2(2), NOMBRE VARCHAR2(20), CONSTRAINT PK_SOSPECHOSOS PRIMARY KEY (ID))"
+                    ],
+                    explanation: "¡Exacto! ID y NOMBRE definidos correctamente con su CONSTRAINT PK_SOSPECHOSOS."
+                },
+                {
+                    topic: "DDL - CREATE TABLE + PK y FK (Problema 3)",
+                    problem: `<strong>Problema 3:</strong> Queremos registrar las coartadas en una tabla llamada <code>COARTADAS</code> con un <code>ID</code> de texto de 2 caracteres, un <code>LUGAR</code> de texto de hasta 25 caracteres y el campo <code>ID_SOSP</code> de texto de 2 caracteres. Define al final la clave primaria <code>PK_COARTADAS</code> sobre <code>ID</code> y la clave foránea <code>FK_COAR_SOSP</code> de <code>ID_SOSP</code> apuntando a <code>SOSPECHOSOS(ID)</code>.`,
+                    hint: "CREATE TABLE COARTADAS\n(\n  ID VARCHAR2(2),\n  LUGAR VARCHAR2(25),\n  ID_SOSP VARCHAR2(2),\n  CONSTRAINT PK_COARTADAS PRIMARY KEY (ID),\n  CONSTRAINT FK_COAR_SOSP FOREIGN KEY (ID_SOSP) REFERENCES SOSPECHOSOS(ID)\n);",
+                    solutions: [
+                        "CREATE TABLE COARTADAS (ID VARCHAR2(2), LUGAR VARCHAR2(25), ID_SOSP VARCHAR2(2), CONSTRAINT PK_COARTADAS PRIMARY KEY (ID), CONSTRAINT FK_COAR_SOSP FOREIGN KEY (ID_SOSP) REFERENCES SOSPECHOSOS(ID))"
+                    ],
+                    explanation: "¡Muy bien! Has definido tanto la clave primaria como la clave foránea con CONSTRAINT."
+                },
+                {
+                    topic: "DDL - CREATE TABLE + CONSTRAINT PK (Problema 4)",
+                    problem: `<strong>Problema 4:</strong> El borrado ocurrió en una de las aulas del centro. Crea la tabla <code>AULAS</code> con un campo <code>CODIGO</code> de texto de 4 caracteres y el número de <code>PLANTA</code> (un número entero de hasta 2 cifras). Define al final la restricción <code>PK_AULAS</code> como clave primaria sobre <code>CODIGO</code>.`,
+                    hint: "CREATE TABLE AULAS\n(\n  CODIGO VARCHAR2(4),\n  PLANTA NUMBER(2),\n  CONSTRAINT PK_AULAS PRIMARY KEY (CODIGO)\n);",
+                    solutions: [
+                        "CREATE TABLE AULAS (CODIGO VARCHAR2(4), PLANTA NUMBER(2), CONSTRAINT PK_AULAS PRIMARY KEY (CODIGO))"
+                    ],
+                    explanation: "¡Bien hecho! CODIGO como VARCHAR2(4), PLANTA como NUMBER(2) y PK_AULAS al final."
+                },
+                {
+                    topic: "DDL - CREATE TABLE + PK y FK (Problema 5)",
+                    problem: `<strong>Problema 5:</strong> Queremos anotar quién entró en cada aula y qué día lo hizo. Crea la tabla <code>ACCESOS</code> con un <code>ID</code> de texto de 3 caracteres, una <code>FECHA</code> para guardar el día del acceso y <code>COD_AULA</code> de texto de 4 caracteres. Define al final la clave primaria <code>PK_ACCESOS</code> sobre <code>ID</code> y la clave foránea <code>FK_ACC_AULA</code> de <code>COD_AULA</code> hacia <code>AULAS(CODIGO)</code>.`,
+                    hint: "CREATE TABLE ACCESOS\n(\n  ID VARCHAR2(3),\n  FECHA DATE,\n  COD_AULA VARCHAR2(4),\n  CONSTRAINT PK_ACCESOS PRIMARY KEY (ID),\n  CONSTRAINT FK_ACC_AULA FOREIGN KEY (COD_AULA) REFERENCES AULAS(CODIGO)\n);",
+                    solutions: [
+                        "CREATE TABLE ACCESOS (ID VARCHAR2(3), FECHA DATE, COD_AULA VARCHAR2(4), CONSTRAINT PK_ACCESOS PRIMARY KEY (ID), CONSTRAINT FK_ACC_AULA FOREIGN KEY (COD_AULA) REFERENCES AULAS(CODIGO))"
+                    ],
+                    explanation: "¡Genial! Has deducido DATE y configurado ambas restricciones correctamente."
+                },
+                {
+                    topic: "DDL - CREATE TABLE + CONSTRAINT PK (Problema 6)",
+                    problem: `<strong>Problema 6:</strong> Crea la tabla <code>PROFESORES</code> con un campo <code>DNI</code> de texto de 9 caracteres, un <code>NOMBRE</code> de texto de hasta 20 caracteres y un <code>CARGO</code> de texto de hasta 30 caracteres. Añade al final la restricción <code>PK_PROFESORES</code> como clave primaria de <code>DNI</code>.`,
+                    hint: "CREATE TABLE PROFESORES\n(\n  DNI VARCHAR2(9),\n  NOMBRE VARCHAR2(20),\n  CARGO VARCHAR2(30),\n  CONSTRAINT PK_PROFESORES PRIMARY KEY (DNI)\n);",
+                    solutions: [
+                        "CREATE TABLE PROFESORES (DNI VARCHAR2(9), NOMBRE VARCHAR2(20), CARGO VARCHAR2(30), CONSTRAINT PK_PROFESORES PRIMARY KEY (DNI))"
+                    ],
+                    explanation: "¡Excelente! Tabla PROFESORES creada con su clave primaria nombrada."
+                },
+                {
+                    topic: "DDL - CREATE TABLE + PK y FK (Problema 7)",
+                    problem: `<strong>Problema 7:</strong> Crea la tabla <code>PISTAS</code> con un campo <code>NUM</code> (número de 2 cifras), una <code>DESCRIPCION</code> de texto de hasta 50 caracteres y <code>DNI_PROF</code> de texto de 9 caracteres. Define al final la clave primaria <code>PK_PISTAS</code> sobre <code>NUM</code> y la clave foránea <code>FK_PISTAS_PROF</code> de <code>DNI_PROF</code> apuntando a <code>PROFESORES(DNI)</code>.`,
+                    hint: "CREATE TABLE PISTAS\n(\n  NUM NUMBER(2),\n  DESCRIPCION VARCHAR2(50),\n  DNI_PROF VARCHAR2(9),\n  CONSTRAINT PK_PISTAS PRIMARY KEY (NUM),\n  CONSTRAINT FK_PISTAS_PROF FOREIGN KEY (DNI_PROF) REFERENCES PROFESORES(DNI)\n);",
+                    solutions: [
+                        "CREATE TABLE PISTAS (NUM NUMBER(2), DESCRIPCION VARCHAR2(50), DNI_PROF VARCHAR2(9), CONSTRAINT PK_PISTAS PRIMARY KEY (NUM), CONSTRAINT FK_PISTAS_PROF FOREIGN KEY (DNI_PROF) REFERENCES PROFESORES(DNI))"
+                    ],
+                    explanation: "¡Módulo 1 completado! Ya dominas la creación de tablas con CONSTRAINT PK y FK."
+                }
+            ]
+        },
+        {
+            id: 1,
+            title: "Módulo 2: Restricciones e Integridad (CONSTRAINT)",
+            desc: "Combina NOT NULL, UNIQUE, CHECK y borrado en cascada manteniendo siempre PK y FK nombradas.",
+            story: "Módulo 2: Vamos a añadir reglas de validación (NOT NULL, UNIQUE, CHECK) manteniendo siempre el estándar de nombrar las restricciones.",
+            clueUnlocked: "📌 Pista Módulo 2: María José estaba en Secretaría atendiendo llamadas durante todo el recreo. ¡María José queda descartada!",
+            clearSuspect: ["mariajose"],
+            questions: [
+                {
+                    topic: "DDL - CONSTRAINT PK (Problema 1)",
+                    problem: `<strong>Problema 1:</strong> El instituto se divide en varios pabellones o sectores. Crea la tabla <code>SECTORES</code> con un campo <code>ID</code> de texto de 2 caracteres y un <code>NOMBRE</code> de texto de hasta 20 caracteres, definiendo al final la restricción <code>PK_SECTORES</code> como clave primaria sobre <code>ID</code>.`,
+                    hint: "CREATE TABLE SECTORES\n(\n  ID VARCHAR2(2),\n  NOMBRE VARCHAR2(20),\n  CONSTRAINT PK_SECTORES PRIMARY KEY (ID)\n);",
+                    solutions: ["CREATE TABLE SECTORES (ID VARCHAR2(2), NOMBRE VARCHAR2(20), CONSTRAINT PK_SECTORES PRIMARY KEY (ID))"],
+                    explanation: "¡Correcto! Clave primaria definida con CONSTRAINT PK_SECTORES."
+                },
+                {
+                    topic: "DDL - NOT NULL + CONSTRAINT PK (Problema 2)",
+                    problem: `<strong>Problema 2:</strong> Queremos guardar los avisos del sistema sin que ninguno quede vacío. Crea la tabla <code>MENSAJES</code> con un campo <code>ID</code> de texto de 2 caracteres y un campo <code>TEXTO</code> de texto de hasta 50 caracteres que sea obligatorio rellenar (no nulo). Define al final la restricción <code>PK_MENSAJES</code> como clave primaria de <code>ID</code>.`,
+                    hint: "CREATE TABLE MENSAJES\n(\n  ID VARCHAR2(2),\n  TEXTO VARCHAR2(50) NOT NULL,\n  CONSTRAINT PK_MENSAJES PRIMARY KEY (ID)\n);",
+                    solutions: [
+                        "CREATE TABLE MENSAJES (ID VARCHAR2(2), TEXTO VARCHAR2(50) NOT NULL, CONSTRAINT PK_MENSAJES PRIMARY KEY (ID))"
+                    ],
+                    explanation: "¡Muy bien! NOT NULL obliga a rellenar el texto y PK_MENSAJES protege la clave."
+                },
+                {
+                    topic: "DDL - CONSTRAINT UNIQUE + PK (Problema 3)",
+                    problem: `<strong>Problema 3:</strong> Cada docente tiene una tarjeta de acceso con un código que no puede repetirse. Crea la tabla <code>TARJETAS</code> con un <code>ID</code> de texto de 2 caracteres y un <code>CODIGO</code> de texto de 10 caracteres. Define al final la clave primaria <code>PK_TARJETAS</code> sobre <code>ID</code> y la restricción de unicidad <code>UQ_CODIGO</code> sobre <code>CODIGO</code>.`,
+                    hint: "CREATE TABLE TARJETAS\n(\n  ID VARCHAR2(2),\n  CODIGO VARCHAR2(10),\n  CONSTRAINT PK_TARJETAS PRIMARY KEY (ID),\n  CONSTRAINT UQ_CODIGO UNIQUE (CODIGO)\n);",
+                    solutions: [
+                        "CREATE TABLE TARJETAS (ID VARCHAR2(2), CODIGO VARCHAR2(10), CONSTRAINT PK_TARJETAS PRIMARY KEY (ID), CONSTRAINT UQ_CODIGO UNIQUE (CODIGO))",
+                        "CREATE TABLE TARJETAS (ID VARCHAR2(2), CODIGO VARCHAR2(10) UNIQUE, CONSTRAINT PK_TARJETAS PRIMARY KEY (ID))"
+                    ],
+                    explanation: "¡Exacto! Has aplicado tanto la PK como la restricción UNIQUE."
+                },
+                {
+                    topic: "DDL - CONSTRAINT CHECK + PK (Problema 4)",
+                    problem: `<strong>Problema 4:</strong> Vamos a puntuar el grado de sospecha sabiendo que los puntos deben ser mayores que 0. Crea la tabla <code>SOSPECHA</code> con un <code>ID</code> de texto de 2 caracteres y un campo <code>PUNTOS</code> (número de 2 cifras). Define al final la clave primaria <code>PK_SOSPECHA</code> sobre <code>ID</code> y la restricción de comprobación <code>CHK_PUNTOS</code> verificando que <code>PUNTOS > 0</code>.`,
+                    hint: "CREATE TABLE SOSPECHA\n(\n  ID VARCHAR2(2),\n  PUNTOS NUMBER(2),\n  CONSTRAINT PK_SOSPECHA PRIMARY KEY (ID),\n  CONSTRAINT CHK_PUNTOS CHECK (PUNTOS > 0)\n);",
+                    solutions: [
+                        "CREATE TABLE SOSPECHA (ID VARCHAR2(2), PUNTOS NUMBER(2), CONSTRAINT PK_SOSPECHA PRIMARY KEY (ID), CONSTRAINT CHK_PUNTOS CHECK (PUNTOS > 0))",
+                        "CREATE TABLE SOSPECHA (ID VARCHAR2(2), PUNTOS NUMBER(2) CHECK (PUNTOS > 0), CONSTRAINT PK_SOSPECHA PRIMARY KEY (ID))"
+                    ],
+                    explanation: "¡Bien! CHECK valida que los puntos sean siempre mayores que cero."
+                },
+                {
+                    topic: "DDL - CONSTRAINT PK y FK (Problema 5)",
+                    problem: `<strong>Problema 5:</strong> Crea la tabla <code>REGISTROS</code> con un campo <code>ID</code> de texto de 2 caracteres y un campo <code>ID_SOSP</code> de texto de 2 caracteres. Define al final la clave primaria <code>PK_REGISTROS</code> sobre <code>ID</code> y la clave foránea <code>FK_REG_SOSP</code> de <code>ID_SOSP</code> apuntando a <code>SOSPECHOSOS(ID)</code>.`,
+                    hint: "CREATE TABLE REGISTROS\n(\n  ID VARCHAR2(2),\n  ID_SOSP VARCHAR2(2),\n  CONSTRAINT PK_REGISTROS PRIMARY KEY (ID),\n  CONSTRAINT FK_REG_SOSP FOREIGN KEY (ID_SOSP) REFERENCES SOSPECHOSOS(ID)\n);",
+                    solutions: [
+                        "CREATE TABLE REGISTROS (ID VARCHAR2(2), ID_SOSP VARCHAR2(2), CONSTRAINT PK_REGISTROS PRIMARY KEY (ID), CONSTRAINT FK_REG_SOSP FOREIGN KEY (ID_SOSP) REFERENCES SOSPECHOSOS(ID))"
+                    ],
+                    explanation: "¡Perfecto! Ambas restricciones nombradas correctamente."
+                },
+                {
+                    topic: "DDL - ON DELETE CASCADE (Problema 6)",
+                    problem: `<strong>Problema 6:</strong> Crea la tabla <code>EVALUACIONES</code> con un <code>ID</code> de texto de 3 caracteres y un campo <code>DNI_PROF</code> de texto de 9 caracteres. Define al final la clave primaria <code>PK_EVAL</code> sobre <code>ID</code> y la clave foránea <code>FK_EVAL_PROF</code> de <code>DNI_PROF</code> hacia <code>PROFESORES(DNI)</code> con borrado en cascada al eliminar.`,
+                    hint: "CREATE TABLE EVALUACIONES\n(\n  ID VARCHAR2(3),\n  DNI_PROF VARCHAR2(9),\n  CONSTRAINT PK_EVAL PRIMARY KEY (ID),\n  CONSTRAINT FK_EVAL_PROF FOREIGN KEY (DNI_PROF) REFERENCES PROFESORES(DNI) ON DELETE CASCADE\n);",
+                    solutions: [
+                        "CREATE TABLE EVALUACIONES (ID VARCHAR2(3), DNI_PROF VARCHAR2(9), CONSTRAINT PK_EVAL PRIMARY KEY (ID), CONSTRAINT FK_EVAL_PROF FOREIGN KEY (DNI_PROF) REFERENCES PROFESORES(DNI) ON DELETE CASCADE)"
+                    ],
+                    explanation: "¡Genial! ON DELETE CASCADE mantiene la integridad referencial al borrar."
+                },
+                {
+                    topic: "DDL - Eliminar CONSTRAINT (Problema 7)",
+                    problem: `<strong>Problema 7:</strong> Hemos decidido eliminar la restricción llamada <code>FK_REG_SOSP</code> de la tabla <code>REGISTROS</code> modificando su estructura.`,
+                    hint: "ALTER TABLE REGISTROS DROP CONSTRAINT FK_REG_SOSP;",
+                    solutions: ["ALTER TABLE REGISTROS DROP CONSTRAINT FK_REG_SOSP"],
+                    explanation: "¡Módulo 2 completado! Sabes crear y eliminar restricciones con CONSTRAINT."
+                }
+            ]
+        },
+        {
+            id: 2,
+            title: "Módulo 3: Modificar y Borrar Tablas (ALTER y DROP)",
+            desc: "Añade columnas, claves PK/FK a tablas ya creadas y elimina tablas trampa con ALTER y DROP.",
+            story: "Módulo 3: Necesitamos añadir nuevas columnas y restricciones PK/FK a tablas ya existentes, además de eliminar tablas basura.",
+            clueUnlocked: "📌 Pista Módulo 3: La Directora estaba en una reunión institucional fuera del centro toda la mañana. ¡La Directora es inocente!",
+            clearSuspect: ["directora"],
+            questions: [
+                {
+                    topic: "DDL - ALTER TABLE ADD (Problema 1)",
+                    problem: `<strong>Problema 1:</strong> En la tabla <code>SOSPECHOSOS</code> nos falta un campo para anotar la coartada de cada persona. Modifica la tabla añadiendo una nueva columna llamada <code>COARTADA</code> para textos de hasta 30 caracteres.`,
+                    hint: "ALTER TABLE SOSPECHOSOS ADD COARTADA VARCHAR2(30);",
+                    solutions: [
+                        "ALTER TABLE SOSPECHOSOS ADD COARTADA VARCHAR2(30)",
+                        "ALTER TABLE SOSPECHOSOS ADD (COARTADA VARCHAR2(30))"
+                    ],
+                    explanation: "¡Correcto! ALTER TABLE ... ADD agrega nuevas columnas."
+                },
+                {
+                    topic: "DDL - ALTER TABLE ADD CONSTRAINT PK (Problema 2)",
+                    problem: `<strong>Problema 2:</strong> Tenemos una tabla llamada <code>DEPARTAMENTOS</code> que se creó sin clave primaria. Modifica dicha tabla añadiendo una restricción llamada <code>PK_DEPT</code> que haga clave primaria al campo <code>ID</code>.`,
+                    hint: "ALTER TABLE DEPARTAMENTOS ADD CONSTRAINT PK_DEPT PRIMARY KEY (ID);",
+                    solutions: [
+                        "ALTER TABLE DEPARTAMENTOS ADD CONSTRAINT PK_DEPT PRIMARY KEY (ID)"
+                    ],
+                    explanation: "¡Muy bien! Has añadido la clave primaria PK_DEPT mediante ALTER TABLE."
+                },
+                {
+                    topic: "DDL - ALTER TABLE ADD CONSTRAINT FK (Problema 3)",
+                    problem: `<strong>Problema 3:</strong> Ahora queremos enlazar la tabla <code>PROFESORES</code> con <code>DEPARTAMENTOS</code> mediante el campo <code>ID_DEPT</code>. Modifica la tabla <code>PROFESORES</code> añadiendo una restricción llamada <code>FK_PROF_DEPT</code> que sea clave foránea sobre <code>ID_DEPT</code> apuntando a <code>DEPARTAMENTOS(ID)</code>.`,
+                    hint: "ALTER TABLE PROFESORES ADD CONSTRAINT FK_PROF_DEPT FOREIGN KEY (ID_DEPT) REFERENCES DEPARTAMENTOS(ID);",
+                    solutions: [
+                        "ALTER TABLE PROFESORES ADD CONSTRAINT FK_PROF_DEPT FOREIGN KEY (ID_DEPT) REFERENCES DEPARTAMENTOS(ID)"
+                    ],
+                    explanation: "¡Exacto! Has añadido la clave foránea FK_PROF_DEPT a una tabla existente."
+                },
+                {
+                    topic: "DDL - ALTER TABLE DROP COLUMN (Problema 4)",
+                    problem: `<strong>Problema 4:</strong> La columna <code>EDAD</code> de la tabla <code>SOSPECHOSOS</code> no nos aporta ningún dato útil para resolver el caso. Modifica la tabla para eliminar dicha columna.`,
+                    hint: "ALTER TABLE SOSPECHOSOS DROP COLUMN EDAD;",
+                    solutions: ["ALTER TABLE SOSPECHOSOS DROP COLUMN EDAD"],
+                    explanation: "¡Bien! DROP COLUMN elimina la columna de la tabla."
+                },
+                {
+                    topic: "DDL - ALTER TABLE MODIFY (Problema 5)",
+                    problem: `<strong>Problema 5:</strong> Algunos nombres completos no caben en 20 caracteres. Modifica la tabla <code>SOSPECHOSOS</code> para que el campo <code>NOMBRE</code> pase a admitir textos de hasta 40 caracteres.`,
+                    hint: "ALTER TABLE SOSPECHOSOS MODIFY NOMBRE VARCHAR2(40);",
+                    solutions: [
+                        "ALTER TABLE SOSPECHOSOS MODIFY NOMBRE VARCHAR2(40)",
+                        "ALTER TABLE SOSPECHOSOS MODIFY (NOMBRE VARCHAR2(40))"
+                    ],
+                    explanation: "¡Perfecto! MODIFY cambia el tamaño de la columna."
+                },
+                {
+                    topic: "DDL - DROP TABLE (Problema 6)",
+                    problem: `<strong>Problema 6:</strong> El atacante dejó una tabla llamada <code>VIRUS</code> para saturar el servidor del instituto. Elimina por completo la tabla <code>VIRUS</code> de la base de datos.`,
+                    hint: "DROP TABLE VIRUS;",
+                    solutions: ["DROP TABLE VIRUS"],
+                    explanation: "¡Genial! Tabla VIRUS eliminada."
+                },
+                {
+                    topic: "DDL - DROP TABLE (Problema 7)",
+                    problem: `<strong>Problema 7:</strong> La tabla <code>EJEMPLO</code> que creamos en el primer módulo ya no nos hace falta. Bórrala por completo de la base de datos.`,
+                    hint: "DROP TABLE EJEMPLO;",
+                    solutions: ["DROP TABLE EJEMPLO"],
+                    explanation: "¡Módulo 3 completado! Dominas ALTER y DROP."
+                }
+            ]
+        },
+        {
+            id: 3,
+            title: "Módulo 4: Inserción y Actualización de Datos (INSERT y UPDATE)",
+            desc: "Inserta registros respetando las claves PK/FK y actualiza coartadas con INSERT y UPDATE.",
+            story: "Módulo 4: Ahora pasamos a la manipulación de datos (DML). Introduce los registros respetando las claves primarias y foráneas.",
+            clueUnlocked: "📌 Pista Módulo 4: Rocío estaba en Jefatura de Estudios y Marta estaba impartiendo clase en el aula de informática. ¡Rocío y Marta son inocentes!",
+            clearSuspect: ["rocio", "marta"],
+            questions: [
+                {
+                    topic: "DML - INSERT INTO (Problema 1)",
+                    problem: `<strong>Problema 1:</strong> Vamos a registrar a la primera sospechosa. Inserta en la tabla <code>SOSPECHOSOS</code> (indicando las columnas <code>ID</code> y <code>NOMBRE</code>) una fila con el identificador <code>'01'</code> y el nombre <code>'Marta'</code>.`,
+                    hint: "INSERT INTO SOSPECHOSOS (ID, NOMBRE) VALUES ('01', 'Marta');",
+                    solutions: [
+                        "INSERT INTO SOSPECHOSOS (ID, NOMBRE) VALUES ('01', 'Marta')",
+                        "INSERT INTO SOSPECHOSOS VALUES ('01', 'Marta')"
+                    ],
+                    explanation: "¡Correcto! Los valores de texto van siempre entre comillas simples."
+                },
+                {
+                    topic: "DML - INSERT INTO (Problema 2)",
+                    problem: `<strong>Problema 2:</strong> El segundo en la lista es el profesor de Bases de Datos. Inserta en <code>SOSPECHOSOS</code> (columnas <code>ID, NOMBRE</code>) el registro con identificador <code>'02'</code> y nombre <code>'Sevillano'</code>.`,
+                    hint: "INSERT INTO SOSPECHOSOS (ID, NOMBRE) VALUES ('02', 'Sevillano');",
+                    solutions: [
+                        "INSERT INTO SOSPECHOSOS (ID, NOMBRE) VALUES ('02', 'Sevillano')",
+                        "INSERT INTO SOSPECHOSOS VALUES ('02', 'Sevillano')"
+                    ],
+                    explanation: "¡Muy bien! Sevillano ha sido insertado en la tabla."
+                },
+                {
+                    topic: "DML - INSERT INTO con FK (Problema 3)",
+                    problem: `<strong>Problema 3:</strong> Vamos a registrar la coartada inicial de Olga (cuya clave primaria en <code>SOSPECHOSOS</code> es <code>'03'</code>). Inserta en la tabla <code>COARTADAS</code> (columnas <code>ID, LUGAR, ID_SOSP</code>) una fila con código <code>'C1'</code>, lugar <code>'Cafetería'</code> y el identificador de sospechosa <code>'03'</code>.`,
+                    hint: "INSERT INTO COARTADAS (ID, LUGAR, ID_SOSP) VALUES ('C1', 'Cafetería', '03');",
+                    solutions: [
+                        "INSERT INTO COARTADAS (ID, LUGAR, ID_SOSP) VALUES ('C1', 'Cafetería', '03')",
+                        "INSERT INTO COARTADAS VALUES ('C1', 'Cafetería', '03')"
+                    ],
+                    explanation: "¡Exacto! La clave foránea '03' enlaza esta coartada con Olga."
+                },
+                {
+                    topic: "DML - INSERT con número (Problema 4)",
+                    problem: `<strong>Problema 4:</strong> Vamos a registrar el aula de informática número 2, situada en la segunda planta. Inserta en la tabla <code>AULAS</code> (columnas <code>CODIGO, PLANTA</code>) el código <code>'INF2'</code> y el número <code>2</code>.`,
+                    hint: "INSERT INTO AULAS (CODIGO, PLANTA) VALUES ('INF2', 2);",
+                    solutions: [
+                        "INSERT INTO AULAS (CODIGO, PLANTA) VALUES ('INF2', 2)",
+                        "INSERT INTO AULAS VALUES ('INF2', 2)"
+                    ],
+                    explanation: "¡Bien! Los valores numéricos se escriben sin comillas."
+                },
+                {
+                    topic: "DML - UPDATE básico (Problema 5)",
+                    problem: `<strong>Problema 5:</strong> Hemos comprobado que Marta estaba dando clase durante el ataque. Actualiza la tabla <code>SOSPECHOSOS</code> cambiando el valor de la columna <code>COARTADA</code> a <code>'En clase'</code> únicamente para la fila donde <code>ID = '01'</code>.`,
+                    hint: "UPDATE SOSPECHOSOS SET COARTADA = 'En clase' WHERE ID = '01';",
+                    solutions: ["UPDATE SOSPECHOSOS SET COARTADA = 'En clase' WHERE ID = '01'"],
+                    explanation: "¡Genial! UPDATE ... SET ... WHERE modifica solo la fila elegida."
+                },
+                {
+                    topic: "DML - UPDATE por nombre (Problema 6)",
+                    problem: `<strong>Problema 6:</strong> Rocío también tiene testigos de que estaba trabajando en su despacho. Actualiza en <code>SOSPECHOSOS</code> la columna <code>COARTADA</code> al valor <code>'En Jefatura'</code> para la persona cuyo <code>NOMBRE</code> sea <code>'Rocío'</code>.`,
+                    hint: "UPDATE SOSPECHOSOS SET COARTADA = 'En Jefatura' WHERE NOMBRE = 'Rocío';",
+                    solutions: ["UPDATE SOSPECHOSOS SET COARTADA = 'En Jefatura' WHERE NOMBRE = 'Rocío'"],
+                    explanation: "¡Perfecto! Coartada de Rocío actualizada."
+                },
+                {
+                    topic: "DML - UPDATE con NULL (Problema 7)",
+                    problem: `<strong>Problema 7:</strong> Descubrimos que la coartada que dio Olga era falsa, así que debemos dejarla vacía. Actualiza la tabla <code>SOSPECHOSOS</code> poniendo <code>COARTADA = NULL</code> donde el <code>NOMBRE</code> sea <code>'Olga'</code>.`,
+                    hint: "UPDATE SOSPECHOSOS SET COARTADA = NULL WHERE NOMBRE = 'Olga';",
+                    solutions: ["UPDATE SOSPECHOSOS SET COARTADA = NULL WHERE NOMBRE = 'Olga'"],
+                    explanation: "¡Módulo 4 completado! Dominas INSERT y UPDATE."
+                }
+            ]
+        },
+        {
+            id: 4,
+            title: "Módulo 5: Descarte Final (DELETE)",
+            desc: "Elimina los registros inocentes con DELETE para reunir la última pista antes del juicio.",
+            story: "Módulo 5: Vamos a borrar de la tabla SOSPECHOSOS a todas las personas cuya inocencia está demostrada.",
+            clueUnlocked: "📌 Pista Módulo 5: Sevillano estaba en una tutoría online grabada con familias. ¡Sevillano también es inocente!",
+            clearSuspect: ["sevillano"],
+            questions: [
+                {
+                    topic: "DML - DELETE por ID (Problema 1)",
+                    problem: `<strong>Problema 1:</strong> Como Marta tiene coartada confirmada, ya no es sospechosa. Elimina de la tabla <code>SOSPECHOSOS</code> el registro cuyo <code>ID</code> sea igual a <code>'01'</code>.`,
+                    hint: "DELETE FROM SOSPECHOSOS WHERE ID = '01';",
+                    solutions: ["DELETE FROM SOSPECHOSOS WHERE ID = '01'"],
+                    explanation: "¡Correcto! Marta ha sido eliminada de la lista."
+                },
+                {
+                    topic: "DML - DELETE por NOMBRE (Problema 2)",
+                    problem: `<strong>Problema 2:</strong> Tomás estaba arreglando una cerradura en el patio cuando ocurrió todo. Borra de la tabla <code>SOSPECHOSOS</code> la fila donde el <code>NOMBRE</code> sea <code>'Tomás'</code>.`,
+                    hint: "DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'Tomás';",
+                    solutions: ["DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'Tomás'"],
+                    explanation: "¡Bien! Tomás fuera de la lista de sospechosos."
+                },
+                {
+                    topic: "DML - DELETE (Problema 3)",
+                    problem: `<strong>Problema 3:</strong> Rocío estaba firmando partes en Jefatura de Estudios. Elimina de <code>SOSPECHOSOS</code> la fila donde el <code>NOMBRE</code> sea <code>'Rocío'</code>.`,
+                    hint: "DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'Rocío';",
+                    solutions: ["DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'Rocío'"],
+                    explanation: "¡Exacto! Rocío también queda descartada."
+                },
+                {
+                    topic: "DML - DELETE (Problema 4)",
+                    problem: `<strong>Problema 4:</strong> María José estaba atendiendo llamadas en Secretaría. Borra de <code>SOSPECHOSOS</code> el registro cuyo <code>NOMBRE</code> sea <code>'María José'</code>.`,
+                    hint: "DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'María José';",
+                    solutions: ["DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'María José'"],
+                    explanation: "¡Muy bien! Seguimos limpiando la tabla."
+                },
+                {
+                    topic: "DML - DELETE (Problema 5)",
+                    problem: `<strong>Problema 5:</strong> La Directora estaba en una reunión fuera del instituto. Elimina de <code>SOSPECHOSOS</code> la fila donde el <code>NOMBRE</code> sea <code>'Directora'</code>.`,
+                    hint: "DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'Directora';",
+                    solutions: ["DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'Directora'"],
+                    explanation: "¡Perfecto! Seguimos reduciendo sospechosos."
+                },
+                {
+                    topic: "DML - Vaciar tabla con DELETE (Problema 6)",
+                    problem: `<strong>Problema 6:</strong> Queremos vaciar todas las filas de la tabla <code>PISTAS</code> sin borrar la tabla en sí. Elimina todos los registros de <code>PISTAS</code> sin usar ninguna condición.`,
+                    hint: "DELETE FROM PISTAS;",
+                    solutions: ["DELETE FROM PISTAS"],
+                    explanation: "¡Genial! DELETE FROM sin WHERE borra todas las filas de la tabla."
+                },
+                {
+                    topic: "DML - Último descarte (Problema 7)",
+                    problem: `<strong>Problema 7:</strong> Sevillano ha demostrado que estaba en una tutoría online grabada. Elimina de <code>SOSPECHOSOS</code> la fila donde el <code>NOMBRE</code> sea <code>'Sevillano'</code>.`,
+                    hint: "DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'Sevillano';",
+                    solutions: ["DELETE FROM SOSPECHOSOS WHERE NOMBRE = 'Sevillano'"],
+                    explanation: "¡Módulo 5 completado! Has reunido todas las pistas necesarias para la Resolución Final."
+                }
+            ]
+        }
+    ];
+
+    // Estado persistente en localStorage
+    const STORAGE_KEY = 'jacaranda_sql_state_v4';
+    let gameState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+        completedLevels: [],
+        levelProgress: {},
+        score: 0,
+        suspectStatus: {
+            marta: 'suspect',
+            sevillano: 'suspect',
+            rocio: 'suspect',
+            mariajose: 'suspect',
+            tomas: 'suspect',
+            olga: 'suspect',
+            directora: 'suspect'
+        },
+        clues: ["📌 Conexión establecida con el servidor académico del IES Jacaranda."]
+    };
+
+    let currentLevelIdx = 0;
+    let currentQuestionIdx = 0;
+
+    function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+    }
+
+    function resetAllProgress() {
+        if (confirm("¿Seguro que quieres borrar todo tu progreso y empezar desde cero?")) {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+    }
+
+    function initApp() {
+        renderMainMenu();
+    }
+
+    function renderMainMenu() {
+        document.getElementById('main-menu').style.display = 'block';
+        document.getElementById('game-screen').style.display = 'none';
+        document.getElementById('final-screen').style.display = 'none';
+
+        const grid = document.getElementById('levels-grid');
+        grid.innerHTML = '';
+
+        levels.forEach((lvl, idx) => {
+            const isCompleted = gameState.completedLevels.includes(lvl.id);
+            const savedQIdx = gameState.levelProgress[lvl.id] || 0;
+            const isInProgress = !isCompleted && savedQIdx > 0;
+
+            const card = document.createElement('div');
+            card.className = `level-card ${isCompleted ? 'completed' : ''} ${isInProgress ? 'in-progress' : ''}`;
+
+            let badgeHTML = `<span class="badge-status pending-badge">7 Problemas SQL</span>`;
+            let btnText = `Iniciar Módulo`;
+
+            if (isCompleted) {
+                badgeHTML = `<span class="badge-status completed-badge">✓ Módulo Completado</span>`;
+                btnText = `Volver a Practicar`;
+            } else if (isInProgress) {
+                badgeHTML = `<span class="badge-status progress-badge">⏳ En Progreso (Problema ${savedQIdx + 1}/7)</span>`;
+                btnText = `Continuar por Problema ${savedQIdx + 1}`;
+            }
+
+            card.innerHTML = `
+                <div>
+                    ${badgeHTML}
+                    <h3>${lvl.title}</h3>
+                    <p>${lvl.desc}</p>
+                </div>
+                <button class="play-level-btn" onclick="startLevel(${idx})">
+                    ${btnText}
+                </button>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Tarjeta del Juicio Final (bloqueada hasta completar los 5 niveles)
+        const allFiveCompleted = levels.every(l => gameState.completedLevels.includes(l.id));
+        const finalCard = document.createElement('div');
+        finalCard.className = `level-card final-card ${!allFiveCompleted ? 'locked-card' : ''}`;
+
+        finalCard.innerHTML = `
+            <div>
+                ${allFiveCompleted 
+                    ? '<span class="badge-status completed-badge">🔓 Desbloqueado</span>' 
+                    : `<span class="badge-status locked-badge">🔒 Bloqueado (${gameState.completedLevels.length}/5 Módulos)</span>`}
+                <h3>⚖️ Resolución Final: ¿Quién es el culpable?</h3>
+                <p>${allFiveCompleted 
+                    ? '¡Ya tienes todas las pistas! Entra aquí para señalar quién cometió el borrado en el IES Jacaranda.' 
+                    : 'Debes completar los 5 módulos de SQL antes de poder acceder a resolver el expediente.'}</p>
+            </div>
+            <button class="play-level-btn final-btn" ${!allFiveCompleted ? 'disabled' : ''} onclick="openFinalScreen()">
+                ${allFiveCompleted ? 'Resolver el Caso Ahora' : 'Completa los 5 Módulos'}
+            </button>
+        `;
+        grid.appendChild(finalCard);
+    }
+
+    function saveAndReturnToMenu() {
+        const lvl = levels[currentLevelIdx];
+        if (!gameState.completedLevels.includes(lvl.id)) {
+            gameState.levelProgress[lvl.id] = currentQuestionIdx;
+            saveState();
+        }
+        renderMainMenu();
+    }
+
+    function returnToMenu() {
+        renderMainMenu();
+    }
+
+    function startLevel(idx) {
+        currentLevelIdx = idx;
+        const lvl = levels[idx];
+        
+        if (gameState.completedLevels.includes(lvl.id)) {
+            currentQuestionIdx = 0;
+        } else {
+            currentQuestionIdx = gameState.levelProgress[lvl.id] || 0;
+        }
+
+        document.getElementById('main-menu').style.display = 'none';
+        document.getElementById('final-screen').style.display = 'none';
+        document.getElementById('game-screen').style.display = 'grid';
+
+        renderSuspects();
+        renderClues();
+        loadQuestion();
+    }
+
+    function renderSuspects() {
+        const list = document.getElementById('suspects-list');
+        list.innerHTML = '';
+        suspectsData.forEach(s => {
+            const status = gameState.suspectStatus[s.id];
+            const div = document.createElement('div');
+            div.className = `suspect-item ${status === 'innocent' ? 'innocent' : ''} ${status === 'guilty' ? 'guilty' : ''}`;
+            
+            let badgeText = "Sospechoso";
+            if (status === 'innocent') badgeText = "✓ Inocente";
+            if (status === 'guilty') badgeText = "🚨 Culpable";
+
+            div.innerHTML = `
+                <div>
+                    <strong>${s.name}</strong>
+                    <span class="suspect-role">${s.role}</span>
+                </div>
+                <span style="font-size: 0.78rem; font-weight: 700;">${badgeText}</span>
+            `;
+            list.appendChild(div);
+        });
+    }
+
+    function renderClues() {
+        const list = document.getElementById('clue-list');
+        list.innerHTML = '';
+        gameState.clues.forEach(c => {
+            const li = document.createElement('li');
+            li.textContent = c;
+            list.appendChild(li);
+        });
+    }
+
+    function loadQuestion() {
+        const lvl = levels[currentLevelIdx];
+        const q = lvl.questions[currentQuestionIdx];
+
+        document.getElementById('level-indicator').textContent = `Módulo ${lvl.id + 1}`;
+        document.getElementById('question-indicator').textContent = `Problema ${currentQuestionIdx + 1}/${lvl.questions.length}`;
+        document.getElementById('score-val').textContent = gameState.score;
+        document.getElementById('level-story').textContent = lvl.story;
+
+        document.getElementById('q-topic').textContent = q.topic;
+        document.getElementById('q-problem').innerHTML = q.problem;
+
+        const input = document.getElementById('sql-input');
+        input.value = '';
+        input.disabled = false;
+        input.focus();
+
+        document.getElementById('hint-box').style.display = 'none';
+        document.getElementById('hint-box').textContent = q.hint;
+
+        document.getElementById('feedback-box').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('run-btn').disabled = false;
+    }
+
+    function toggleHint() {
+        const hb = document.getElementById('hint-box');
+        hb.style.display = hb.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function normalizeSQL(str) {
+        return str
+            .trim()
+            .replace(/;+$/, '')
+            .replace(/\s+/g, ' ')
+            .replace(/\s*\(\s*/g, '(')
+            .replace(/\s*\)\s*/g, ')')
+            .replace(/\s*,\s*/g, ',')
+            .replace(/\s*=\s*/g, '=')
+            .replace(/\s*>\s*/g, '>')
+            .replace(/\s*<\s*/g, '<')
+            .toLowerCase();
+    }
+
+    function verifySQL() {
+        const lvl = levels[currentLevelIdx];
+        const q = lvl.questions[currentQuestionIdx];
+        const userRaw = document.getElementById('sql-input').value;
+
+        if (!userRaw.trim()) return;
+
+        const userNorm = normalizeSQL(userRaw);
+        const isCorrect = q.solutions.some(sol => normalizeSQL(sol) === userNorm);
+
+        const feedback = document.getElementById('feedback-box');
+        feedback.style.display = 'block';
+
+        if (isCorrect) {
+            gameState.score += 100;
+            if (!gameState.completedLevels.includes(lvl.id)) {
+                gameState.levelProgress[lvl.id] = currentQuestionIdx + 1;
+            }
+            saveState();
+
+            document.getElementById('score-val').textContent = gameState.score;
+            document.getElementById('sql-input').disabled = true;
+            document.getElementById('run-btn').disabled = true;
+
+            feedback.className = 'feedback-box success';
+            feedback.innerHTML = `<strong>✅ ¡Problema resuelto! (+100 pts)</strong><br>${q.explanation}`;
+            document.getElementById('next-btn').style.display = 'block';
+        } else {
+            feedback.className = 'feedback-box error';
+            feedback.innerHTML = `<strong>❌ Revisa tu sentencia SQL (No pierdes puntos)</strong><br>Recuerda poner las claves primarias y foráneas al final con <code>CONSTRAINT nombre PRIMARY KEY (...)</code> o <code>CONSTRAINT nombre FOREIGN KEY (...) REFERENCES ...</code>, y revisar los tipos de datos.`;
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            const runBtn = document.getElementById('run-btn');
+            if (runBtn && !runBtn.disabled) {
+                verifySQL();
+            }
+        }
+    });
+
+    function nextQuestion() {
+        const lvl = levels[currentLevelIdx];
+        currentQuestionIdx++;
+
+        if (!gameState.completedLevels.includes(lvl.id)) {
+            gameState.levelProgress[lvl.id] = currentQuestionIdx;
+        }
+
+        if (currentQuestionIdx >= lvl.questions.length) {
+            if (!gameState.completedLevels.includes(lvl.id)) {
+                gameState.completedLevels.push(lvl.id);
+            }
+            delete gameState.levelProgress[lvl.id];
+
+            if (!gameState.clues.includes(lvl.clueUnlocked)) {
+                gameState.clues.unshift(lvl.clueUnlocked);
+            }
+            if (lvl.clearSuspect) {
+                lvl.clearSuspect.forEach(id => gameState.suspectStatus[id] = 'innocent');
+            }
+
+            saveState();
+            renderSuspects();
+            renderClues();
+
+            const allDone = levels.every(l => gameState.completedLevels.includes(l.id));
+            const qArea = document.getElementById('question-area');
+            qArea.innerHTML = `
+                <div style="text-align: center; padding: 25px 10px;">
+                    <h2 style="color: var(--andalucia-green); margin-bottom: 12px;">🎉 ¡${lvl.title} Completado!</h2>
+                    <p style="margin-bottom: 18px; color: #334155;">${lvl.clueUnlocked}</p>
+                    ${allDone 
+                        ? `<p style="color: var(--jacaranda-purple); font-weight: 700; margin-bottom: 18px;">🔓 ¡Has completado los 5 módulos! Ya puedes acceder a la Resolución Final.</p>
+                           <button class="run-btn" style="max-width: 320px; background-color: var(--andalucia-green);" onclick="openFinalScreen()">⚖️ Ir a la Resolución Final</button>`
+                        : `<button class="run-btn" style="max-width: 300px;" onclick="location.reload()">⬅ Volver al Menú Principal</button>`
+                    }
+                </div>
+            `;
+            return;
+        }
+
+        saveState();
+        loadQuestion();
+    }
+
+    // PANTALLA DE RESOLUCIÓN FINAL
+    function openFinalScreen() {
+        const allFiveCompleted = levels.every(l => gameState.completedLevels.includes(l.id));
+        if (!allFiveCompleted) return;
+
+        document.getElementById('main-menu').style.display = 'none';
+        document.getElementById('game-screen').style.display = 'none';
+        document.getElementById('final-screen').style.display = 'block';
+
+        document.getElementById('final-score-val').textContent = gameState.score;
+
+        const cluesList = document.getElementById('final-clues-summary');
+        cluesList.innerHTML = '';
+        gameState.clues.forEach(c => {
+            if (c.includes("Pista Módulo")) {
+                const li = document.createElement('li');
+                li.textContent = c;
+                cluesList.appendChild(li);
+            }
+        });
+
+        const accuseGrid = document.getElementById('accuse-grid');
+        accuseGrid.innerHTML = '';
+        document.getElementById('final-verdict-box').style.display = 'none';
+
+        suspectsData.forEach(s => {
+            const isInnocent = gameState.suspectStatus[s.id] === 'innocent';
+            const btn = document.createElement('button');
+            btn.className = `accuse-btn ${isInnocent ? 'innocent-hint' : ''}`;
+            btn.innerHTML = `
+                <strong style="font-size: 1.05rem; color: var(--jacaranda-purple);">${s.name}</strong><br>
+                <span style="font-size: 0.82rem; color: var(--text-muted);">${s.role}</span><br>
+                <span style="font-size: 0.78rem; font-weight: 600; color: ${isInnocent ? 'var(--andalucia-green)' : 'var(--warning-amber)'};">
+                    ${isInnocent ? '✓ Coartada verificada' : '❓ Sin coartada'}
+                </span>
+            `;
+            btn.onclick = () => makeAccusation(s);
+            accuseGrid.appendChild(btn);
+        });
+    }
+
+    function makeAccusation(suspect) {
+        const verdictBox = document.getElementById('final-verdict-box');
+        verdictBox.style.display = 'block';
+
+        if (suspect.id === 'olga') {
+            gameState.suspectStatus['olga'] = 'guilty';
+            saveState();
+            verdictBox.className = 'feedback-box success';
+            verdictBox.innerHTML = `
+                <h3 style="margin-bottom: 8px;">🏆 ¡ENHORABUENA! ¡CASO RESUELTO EN EL IES JACARANDA!</h3>
+                <p>Efectivamente, <strong>Olga (Coordinadora TIC)</strong> fue quien borró las tablas de los servidores del instituto tras descubrirse que su coartada era falsa y ser la única persona sin coartada verificada.</p>
+                <p style="margin-top: 10px;"><strong>Puntuación Final:</strong> ${gameState.score} puntos.</p>
+            `;
+        } else {
+            verdictBox.className = 'feedback-box error';
+            verdictBox.innerHTML = `
+                <strong>❌ Acusación incorrecta:</strong><br>
+                <strong>${suspect.name}</strong> tiene una coartada confirmada en las pistas recopiladas. Revisa la lista de pistas de arriba y señala a la única persona que quedó sin coartada.
+            `;
+        }
+    }
+
+    initApp();
+</script>
+
+</body>
+</html>
